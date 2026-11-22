@@ -67,6 +67,9 @@ public class ServerVariables extends JavaPlugin {
     }
 
     public void onDisable(){
+        if(this.mySQLConnection != null){
+            this.mySQLConnection.shutdown();
+        }
         this.configsManager.saveServerData();
         this.configsManager.savePlayerData();
         Bukkit.getConsoleSender().sendMessage(MessagesManager.getLegacyColoredMessage(prefix+" &eHas been disabled! &fVersion: "+version));
